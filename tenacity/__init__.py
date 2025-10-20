@@ -220,10 +220,6 @@ class BaseRetrying(object):
         return _compat.after_func_accept_retry_state(self._after)
 
     @_utils.cached_property
-    def before_sleep(self):
-        return _compat.before_sleep_func_accept_retry_state(self._before_sleep)
-
-    @_utils.cached_property
     def retry_error_callback(self):
         return _compat.retry_error_callback_accept_retry_state(
             self._retry_error_callback)
