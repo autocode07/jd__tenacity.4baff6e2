@@ -425,7 +425,7 @@ class RetryCallState(object):
     def seconds_since_start(self):
         if self.outcome_timestamp is None:
             return None
-        return self.outcome_timestamp - self.start_time
+        return self.start_time - self.outcome_timestamp
 
     def prepare_for_next_attempt(self):
         self.outcome = None
