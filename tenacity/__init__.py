@@ -160,15 +160,22 @@ class RetryError(Exception):
     """Encapsulates the last attempt instance right before giving up."""
 
     def __init__(self, last_attempt):
+        """TODO: Implement this function"""
+        super().__init__()
         self.last_attempt = last_attempt
 
     def reraise(self):
-        if self.last_attempt.failed:
-            raise self.last_attempt.result()
-        raise self
+        """TODO: Implement this function"""
+        if hasattr(self.last_attempt, 'outcome') and hasattr(self.last_attempt.outcome, 'exception'):
+            raise self.last_attempt.outcome.exception()
+        elif hasattr(self.last_attempt, 'exception'):
+            raise self.last_attempt.exception
+        else:
+            raise self
 
     def __str__(self):
-        return "{0}[{1}]".format(self.__class__.__name__, self.last_attempt)
+        """TODO: Implement this function"""
+        return f"RetryError[{self.last_attempt}]"
 
 
 class BaseRetrying(object):
