@@ -29,6 +29,7 @@ class stop_base(object):
         pass
 
     def __and__(self, other):
+        """TODO: Implement this function"""
         return stop_all(self, other)
 
     def __or__(self, other):
